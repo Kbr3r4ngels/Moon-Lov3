@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Love 🌙</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at bottom,
+    #192b4b 0%,
+    #080e20 55%,
+    #02040c 100%
+  );
+  font-family: Georgia, serif;
+  color: white;
+}
+
+/* CIELO ESTRELLADO */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 7px white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+/* LUNA */
+
+.moon {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle at 32% 30%,
+    #fffde9,
+    #d7d0b9 48%,
+    #85847f 90%
+  );
+
+  box-shadow:
+    0 0 35px #e8e1c5,
+    0 0 80px rgba(220,220,255,.35),
+    inset -25px -12px 35px #343b4a;
+
+  animation: moonFloat 6s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -15px; }
+}
+
+/* CRÁTERES */
+
+.crater {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #777a79,
+    #b7b3a4 60%,
+    #e0dac6
+  );
+
+  box-shadow:
+    inset 3px 3px 7px rgba(30,30,30,.5),
+    2px 2px 5px rgba(255,255,255,.25);
+}
+
+.c1 { width:48px; height:48px; top:35px; left:45px; }
+.c2 { width:30px; height:30px; top:105px; left:130px; }
+.c3 { width:24px; height:24px; top:160px; left:65px; }
+.c4 { width:17px; height:17px; top:55px; left:155px; }
+.c5 { width:13px; height:13px; top:130px; left:35px; }
+.c6 { width:37px; height:37px; top:175px; left:145px; }
+.c7 { width:19px; height:19px; top:95px; left:85px; }
+
+/* TEXTO PRINCIPAL */
+
+.message {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  width: 90%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.love {
+  color: #ff4fa3;
+  font-size: clamp(42px, 11vw, 65px);
+
+  text-shadow:
+    0 0 10px #ff4fa3,
+    0 0 25px #ff1493,
+    0 0 50px #ff69b4;
+
+  animation: loveAnimation 3s ease-in-out forwards;
+}
+
+@keyframes loveAnimation {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1.15);
+  }
+  45%, 75% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.8);
+  }
+}
+
+/* SUBTÍTULO DEBAJO DE LA LUNA */
+
+.subtitle {
+  position: absolute;
+  top: 78%;
+  left: 50%;
+  width: 90%;
+  text-align: center;
+  color: #ffffff;
+
+  font-size: clamp(18px, 5vw, 25px);
+  font-weight: bold;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #70cfff,
+    0 0 30px #339dff;
+
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  animation: subtitleAnimation 3s ease-in-out 3s forwards;
+}
+
+@keyframes subtitleAnimation {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) translateX(100px);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, 0) translateX(0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, 0) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0) translateX(-100px);
+  }
+}
+
+/* ESTRELLAS FUGACES */
+
+.shooting {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    white,
+    #b8d8ff,
+    transparent
+  );
+
+  box-shadow: 0 0 8px white;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes shooting {
+  0% {
+    transform: translate(0,0) rotate(-35deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translate(-350px,250px) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+/* BESO DESDE LA ESQUINA */
+
+.kiss {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  font-size: 55px;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+
+  animation: kissAnimation 3s ease-out 19s forwards;
+}
+
+@keyframes kissAnimation {
+  0% {
+    opacity: 0;
+    right: 8%;
+    bottom: 8%;
+    transform: scale(.3) rotate(-20deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1) rotate(10deg);
+  }
+  65% {
+    opacity: 1;
+    right: 65%;
+    bottom: 65%;
+    transform: scale(1.5) rotate(-10deg);
+  }
+  100% {
+    opacity: 0;
+    right: 80%;
+    bottom: 85%;
+    transform: scale(1.8) rotate(15deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky"></div>
+
+<!-- LUNA Y CRÁTERES -->
+
+<div class="moon">
+  <div class="crater c1"></div>
+  <div class="crater c2"></div>
+  <div class="crater c3"></div>
+  <div class="crater c4"></div>
+  <div class="crater c5"></div>
+  <div class="crater c6"></div>
+  <div class="crater c7"></div>
+</div>
+
+<!-- MENSAJES -->
+
+<div class="message love">
+  Te amo ❤️
+</div>
+
+<div class="subtitle">
+  Hasta la Luna ida y de regreso 🌙
+</div>
+
+<!-- BESO -->
+
+<div class="kiss">😘</div>
+
+<script>
+
+// CREAR 150 ESTRELLAS
+
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 150; i++) {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  star.style.animationDelay =
+    Math.random() * 3 + "s";
+
+  sky.appendChild(star);
+}
+
+
+// LLUVIA DE ESTRELLAS A LOS 14 SEGUNDOS
+
+function shootingStars() {
+
+  for (let i = 0; i < 25; i++) {
+
+    setTimeout(() => {
+
+      const shooting = document.createElement("div");
+
+      shooting.className = "shooting";
+
+      shooting.style.left =
+        (20 + Math.random() * 100) + "%";
+
+      shooting.style.top =
+        (Math.random() * 65) + "%";
+
+      shooting.style.animation =
+        `shooting ${1.5 + Math.random() * 1.5}s linear forwards`;
+
+      document.body.appendChild(shooting);
+
+      setTimeout(() => shooting.remove(), 3500);
+
+    }, i * 200);
+
+  }
+}
+
+setTimeout(shootingStars, 14000);
+
+
+// MENSAJES DE CONSOLA
+
+console.log("🌙 Bienvenido a Moon Love");
+console.log("❤️ Te amo hasta la Luna y de regreso.");
+console.log("✨ El universo es inmenso.");
+console.log("😘 Un beso para ti.");
+
+</script>
+
+</body>
+</html>
